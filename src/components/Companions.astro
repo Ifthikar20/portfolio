@@ -1,0 +1,10 @@
+---
+// Two small things that persist across page changes:
+// Bit, the pixel walker that crosses the bottom of the window as you scroll, and the tag that trails the cursor.
+---
+
+<button class="bit" type="button" transition:persist="bit" aria-label="Bit, who walks along the bottom of the window as you scroll. Press to hear from it.">
+  <canvas width="13" height="14" aria-hidden="true"></canvas>
+  <span class="bit-say mono" role="status"></span>
+</button>
+<div class="cursor-tag mono" transition:persist="cursor-tag" aria-hidden="true"></div>

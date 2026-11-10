@@ -1,0 +1,8 @@
+# Keep line endings consistent between this Windows machine and the Linux build on Amplify.
+* text=auto eol=lf
+
+*.webp binary
+*.png binary
+*.jpg binary
+*.mp4 binary
+*.woff2 binary

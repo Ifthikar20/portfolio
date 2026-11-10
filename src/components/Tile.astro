@@ -1,0 +1,104 @@
+---
+import { Image, getImage } from 'astro:assets';
+import type { Tile } from '../data/projects';
+
+interface Props {
+  tile: Tile;
+  eager?: boolean;
+}
+
+const { tile, eager = false } = Astro.props;
+
+const widthsFor = (max: number, steps: number[]) => [...new Set([...steps.filter((w) => w < max), max])];
+const SIZES = '(max-width: 700px) 50vw, 25vw';
+
+let ar = '1 / 1';
+if (tile.kind === 'image') ar = `${tile.src.width} / ${tile.src.height}`;
+if (tile.kind === 'video') ar = `${tile.w} / ${tile.h}`;
+if (tile.kind === 'phone') ar = '4 / 5';
+if (tile.kind === 'live' || tile.kind === 'note') ar = tile.ar;
+
+const poster = tile.kind === 'video' ? await getImage({ src: tile.poster, width: Math.min(900, tile.poster.width), format: 'webp', quality: 78 }) : null;
+const verb = { image: 'View', phone: 'View', video: 'Watch', live: 'Expand', note: 'Read' }[tile.kind];
+---
+
+<figure class="tile" data-kind={tile.kind} data-file={tile.file} data-label={tile.label} data-reveal>
+  <div class="tile-open" role="button" tabindex="0" data-cursor={verb} aria-label={`${verb} ${tile.file}: ${tile.label}`}>
+    {
+      tile.kind === 'image' && (
+        <div class="tile-media" style={`--ar:${ar}`}>
+          <Image
+            src={tile.src}
+            alt={tile.alt}
+            widths={widthsFor(tile.src.width, [480, 800, 1200, 1800])}
+            sizes={SIZES}
+            format="webp"
+            quality={82}
+            loading={eager ? 'eager' : 'lazy'}
+            decoding="async"
+          />
+        </div>
+      )
+    }
+    {
+      tile.kind === 'video' && poster && (
+        <div class="tile-media" style={`--ar:${ar}`}>
+          <video
+            muted
+            loop
+            playsinline
+            preload="none"
+            poster={poster.src}
+            data-src={tile.src}
+            width={tile.w}
+            height={tile.h}
+            aria-label={tile.alt}
+          />
+          <i class="playhead" />
+        </div>
+      )
+    }
+    {
+      tile.kind === 'phone' && (
+        <div class="tile-media tile-stage" style={`--ar:${ar};--stage:${tile.stage}`}>
+          <div class="phone">
+            <Image
+              src={tile.src}
+              alt={tile.alt}
+              widths={widthsFor(tile.src.width, [360, 600])}
+              sizes="(max-width: 700px) 24vw, 12vw"
+              format="webp"
+              quality={82}
+              loading={eager ? 'eager' : 'lazy'}
+              decoding="async"
+            />
+          </div>
+        </div>
+      )
+    }
+    {
+      tile.kind === 'live' && (
+        <div class="tile-media tile-live" data-live={tile.live} data-tone={tile.tone} style={`--ar:${ar}`} role="img" aria-label={tile.alt}>
+          <canvas />
+          <span class="tile-badge mono">
+            <i />
+            Live
+          </span>
+        </div>
+      )
+    }
+    {
+      tile.kind === 'note' && (
+        <div class="tile-media tile-note" data-tone={tile.tone} style={`--ar:${ar}`}>
+          <span class="note-small mono">{tile.small ?? tile.file}</span>
+          <p class="note-text">{tile.text}</p>
+          <span class="note-source mono">{tile.source ?? ''}</span>
+        </div>
+      )
+    }
+  </div>
+  <figcaption class="tile-cap mono">
+    <span class="cap-name">{tile.file}</span>
+    <span class="cap-desc">{tile.label}</span>
+  </figcaption>
+</figure>
