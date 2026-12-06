@@ -19,7 +19,7 @@ export function initProjects() {
       section.querySelectorAll<HTMLButtonElement>('.density button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.cols === cols)));
 
       // Larger tiles need larger image candidates.
-      const sizes = `(max-width: 700px) ${cols === '2' ? 100 : 50}vw, ${Math.round(100 / Number(cols))}vw`;
+      const sizes = `(max-width: 700px) ${cols === '2' ? 100 : 50}vw, ${({ '2': 34, '3': 25 } as Record<string, number>)[cols] ?? 17}vw`;
       section.querySelectorAll<HTMLImageElement>('.tile-media > img').forEach((img) => (img.sizes = sizes));
 
       // If the title bar is pinned, keep the top of the grid in view instead of landing mid-way through it.

@@ -2,14 +2,18 @@
 import Base from '../layouts/Base.astro';
 import ProjectView from '../components/Project.astro';
 import Lightbox from '../components/Lightbox.astro';
+import Social from '../components/Social.astro';
 import { projects } from '../data/projects';
 import { now } from '../data/site';
 ---
 
 <Base>
   <section class="hero">
+    <div class="hero-main">
     <!-- prettier-ignore -->
-    <h1 class="statement" data-lines>Ifthikar Ali is a builder, ideator and software engineer. Now that <em class="serif">how to build</em> is the easy part, he spends his time on{' '}<em class="serif mark">what to build.<svg class="squiggle" viewBox="0 0 200 12" preserveAspectRatio="none" aria-hidden="true"><path d="M2 8 C 22 1, 34 12, 54 6 S 84 2, 104 7 S 138 11, 154 5 S 186 3, 198 7"></path></svg></em></h1>
+    <h1 class="statement" data-lines>Ifthikar Ali is a builder, ideator and software engineer at Bank of America Merrill Lynch. Now that <em class="serif">how to build</em> is the easy part, the real question is{' '}<em class="serif mark">what to build.<svg class="squiggle" viewBox="0 0 200 12" preserveAspectRatio="none" aria-hidden="true"><path d="M2 8 C 22 1, 34 12, 54 6 S 84 2, 104 7 S 138 11, 154 5 S 186 3, 198 7"></path></svg></em></h1>
+      <Social class="hero-social" />
+    </div>
     <dl class="spec mono now" data-reveal>
       {
         now.map((row) => (

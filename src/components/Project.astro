@@ -9,13 +9,15 @@ interface Props {
 
 const { project, first = false } = Astro.props;
 const descId = `${project.id}-about`;
+// Experience entries (such as a job) have no media: no grid and no density control.
+const hasTiles = project.tiles.length > 0;
 ---
 
-<section class="project" id={project.id} data-project data-cols="4" aria-labelledby={`${project.id}-title`}>
+<section class="project" id={project.id} data-project data-open data-cols="4" aria-labelledby={`${project.id}-title`}>
   <div class="project-bar">
     <div class="project-head">
       <h2 id={`${project.id}-title`} style="display:contents">
-        <button class="project-toggle" type="button" aria-expanded="false" aria-controls={descId} data-cursor="About">
+        <button class="project-toggle" type="button" aria-expanded="true" aria-controls={descId} data-cursor="Close">
           <span>{project.name}</span><span class="meta">, {project.kind}<span class="role">, {project.role}</span>, {project.year}</span>
           <span class="plus" aria-hidden="true"></span>
         </button>
@@ -31,7 +33,7 @@ const descId = `${project.id}-about`;
             </a>
           )
         }
-        <div class="density" role="group" aria-label={`Grid density for ${project.name}`}>
+        {hasTiles && <div class="density" role="group" aria-label={`Grid density for ${project.name}`}>
           <button type="button" data-cols="2" aria-pressed="false" aria-label="Large tiles">
             <svg viewBox="0 0 16 16" aria-hidden="true"><rect width="7" height="16"></rect><rect x="9" width="7" height="16"></rect></svg>
           </button>
@@ -41,10 +43,11 @@ const descId = `${project.id}-about`;
           <button type="button" data-cols="4" aria-pressed="true" aria-label="Small tiles">
             <svg viewBox="0 0 16 16" aria-hidden="true"><rect width="2.5" height="16"></rect><rect x="4.5" width="2.5" height="16"></rect><rect x="9" width="2.5" height="16"></rect><rect x="13.5" width="2.5" height="16"></rect></svg>
           </button>
-        </div>
+        </div>}
       </div>
     </div>
-    <div class="project-desc" id={descId} inert>
+  </div>
+  <div class="project-desc" id={descId}>
       <div class="project-desc-clip">
         <div class="project-desc-grid">
           <div class="project-copy">
@@ -73,9 +76,14 @@ const descId = `${project.id}-about`;
           </dl>
         </div>
       </div>
-    </div>
   </div>
-  <div class="grid">
-    {project.tiles.map((tile, i) => <TileView tile={tile} eager={first && i < 4} />)}
-  </div>
+  {
+    hasTiles && (
+      <div class="grid">
+        {project.tiles.map((tile, i) => (
+          <TileView tile={tile} eager={first && i < 4} />
+        ))}
+      </div>
+    )
+  }
 </section>

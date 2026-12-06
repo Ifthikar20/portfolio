@@ -10,7 +10,7 @@ interface Props {
 const { tile, eager = false } = Astro.props;
 
 const widthsFor = (max: number, steps: number[]) => [...new Set([...steps.filter((w) => w < max), max])];
-const SIZES = '(max-width: 700px) 50vw, 25vw';
+const SIZES = '(max-width: 700px) 50vw, 17vw';
 
 let ar = '1 / 1';
 if (tile.kind === 'image') ar = `${tile.src.width} / ${tile.src.height}`;

@@ -1,5 +1,5 @@
 ---
-import { site, nav } from '../data/site';
+import { site } from '../data/site';
 ---
 
 <header class="site-header" transition:persist="site-header">
@@ -7,22 +7,4 @@ import { site, nav } from '../data/site';
   <div class="clock" title={`Local time in ${site.location}`}>
     <span data-clock data-tz={site.timeZone}>--:--:--</span><span class="place">{site.locationShort}</span>
   </div>
-  <nav class="site-nav" aria-label="Main">
-    {
-      nav.map((item) =>
-        item.external ? (
-          <a href={item.href} target="_blank" rel="noopener" data-external>
-            <span class="long">{item.label}</span>
-            <span class="short">{item.short}</span>
-            <span class="ext" aria-hidden="true">↗</span>
-          </a>
-        ) : (
-          <a href={item.href}>
-            <span class="long">{item.label}</span>
-            <span class="short">{item.short}</span>
-          </a>
-        ),
-      )
-    }
-  </nav>
 </header>

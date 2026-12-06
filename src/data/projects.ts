@@ -12,6 +12,8 @@ import tnPosterDemo from '../assets/tutornote/poster-demo.webp';
 import tnPosterSubject from '../assets/tutornote/poster-subject.webp';
 import tnPosterChecks from '../assets/tutornote/poster-checks.webp';
 import tnPosterBoard from '../assets/tutornote/poster-board.webp';
+import ooHome from '../assets/openoffensive/home.webp';
+import ooDocs from '../assets/openoffensive/docs.webp';
 
 type Found = Record<string, { default: ImageMetadata }>;
 const tutornoteShots = import.meta.glob('../assets/tutornote/app/*.{png,jpg,jpeg,webp,avif}', { eager: true }) as Found;
@@ -75,6 +77,28 @@ function screenshots(found: Found, product: string): ImageIn[] {
 
 export const projects: Project[] = [
   {
+    // Current role, so it comes first. No media: the section shows only its write-up.
+    // From the 2026 résumé (Ali_Resume_2026_W.docx).
+    id: 'bofa',
+    name: 'Bank of America Merrill Lynch',
+    kind: 'Financial services',
+    role: 'Software Engineer, Product Owner',
+    year: '2023 – Present',
+    description: [
+      'Product and application owner for Client Vault, the bank’s document management app, and Visual Calculator, a net worth estimator, used by millions of Bank of America clients. Both have passed eight annual security certifications with zero critical findings.',
+      'Built the Custom Loans app for Merrill clients, a Vue 3 front end over four services that made statement and PDF downloads at least 45% faster, and the bank’s first e-signature option for Alternative Investment clients. Wrote 50+ REST API responders for a move from .NET to Spring Boot in small-business Bill Pay.',
+      'On security, remediated 150+ vulnerabilities across 60+ repositories, closed every P1 and P2 finding inside its SLA, and moved 100+ keys and passwords out of code into vaults with zero downtime.',
+    ],
+    spec: [
+      { k: 'Role', v: 'Software Engineer, Product Owner' },
+      { k: 'Since', v: 'Jun 2023, after an internship from Apr 2023' },
+      { k: 'Based', v: 'Plano, TX' },
+      { k: 'Stack', v: 'Java, Spring Boot, C#, Vue 3, REST, Jenkins, Splunk' },
+      { k: 'Focus', v: 'App ownership, vendor integrations, e-signature, security remediation' },
+    ],
+    tiles: [],
+  },
+  {
     id: 'tutornote',
     name: 'Tutornote',
     kind: 'AI tutor',
@@ -100,6 +124,31 @@ export const projects: Project[] = [
       { kind: 'video', label: 'Click a line, get it explained', src: '/media/tutornote/subject.mp4', poster: tnPosterSubject, w: 878, h: 770, alt: 'Screen recording: a line about market equilibrium is clicked and a supply and demand chart is drawn beside it.' },
       { kind: 'note', label: 'Why it exists', tone: 'dark', ar: '1 / 1', text: 'Everyone keeps notes. Almost nobody goes back to them.', source: 'From the Tutornote manifesto' },
       { kind: 'video', label: 'Quick checks while it teaches', src: '/media/tutornote/checks.mp4', poster: tnPosterChecks, w: 878, h: 770, alt: 'Screen recording: while teaching a chemistry section on ions, the tutor asks short multiple-choice questions and marks the answers.' },
+    ]),
+  },
+  {
+    id: 'openoffensive',
+    name: 'OpenOffensive',
+    kind: 'AI pentester',
+    role: 'Creator',
+    year: '2026',
+    link: { href: 'https://openoffensive.ai/', label: 'openoffensive.ai' },
+    description: [
+      'OpenOffensive is an open-source, multi-agent AI pentester. Point it at a repository, a local directory or a URL you are authorised to test, and a coordinating agent hands the work to specialists for reconnaissance, injection and access control, working in parallel inside a throwaway container.',
+      'A finding is reported only when real output proves it, and each one comes with a severity, a CVSS score, evidence, a proof of concept and a fix, as Markdown, JSON and SARIF for code-scanning pipelines.',
+    ],
+    spec: [
+      { k: 'Role', v: 'Creator' },
+      { k: 'Type', v: 'Open-source CLI, MIT' },
+      { k: 'Status', v: 'v1.0.0, beta' },
+      { k: 'Live', v: 'openoffensive.ai', href: 'https://openoffensive.ai/' },
+      { k: 'Code', v: 'Ifthikar20/open-offensive', href: 'https://github.com/Ifthikar20/open-offensive' },
+      { k: 'Media', v: 'Screenshots of the live site' },
+    ],
+    tiles: numbered('OO', [
+      { kind: 'image', label: 'Home page', src: ooHome, alt: 'The OpenOffensive home page: a purple gradient card with the headline “Agentic security testing that works with your team, not just for you” and buttons to view it on GitHub or explore the docs.' },
+      { kind: 'image', label: 'Docs: overview and quickstart', src: ooDocs, alt: 'The OpenOffensive documentation page, with a sidebar of sections, an overview card for the GitHub repository at v1.0.0 beta, and a two-step quickstart in code blocks.' },
+      { kind: 'note', label: 'The rule it runs on', tone: 'dark', ar: '1 / 1', text: 'A finding is reported only when real output proves it.', source: 'From the OpenOffensive docs' },
     ]),
   },
   {

@@ -11,28 +11,31 @@ export const site = {
   timeZone: 'America/Chicago',
   linkedin: 'https://www.linkedin.com/in/ifthikar-seyed-5946363a5/',
   linkedinLabel: 'linkedin.com/in/ifthikar-seyed',
+  github: 'https://github.com/Ifthikar20',
   description:
-    'Ifthikar Ali is a founder and software engineer in Dallas–Fort Worth. He founded Tutornote, an AI tutor that lives inside your notes, and Cansee Analytics, which measures how companies show up in AI answers, and works as a software engineer at Bank of America.',
+    'Ifthikar Ali is a founder and software engineer in Dallas–Fort Worth. He founded Tutornote, an AI tutor that lives inside your notes, and Cansee Analytics, which measures how companies show up in AI answers. He also created OpenOffensive, an open-source multi-agent AI pentester, and works as a software engineer at Bank of America.',
 };
 
-export const nav = [
-  { label: 'Information', short: 'Info', href: '/information/' },
-  { label: 'LinkedIn', short: 'LinkedIn', href: site.linkedin, external: true },
-  { label: 'Contact', short: 'Contact', href: '/contact/' },
-];
+/** Logo links under the opening statement on the home page. */
+export const social = [
+  { label: 'GitHub', href: site.github, icon: 'github' },
+  { label: 'LinkedIn', href: site.linkedin, icon: 'linkedin' },
+] as const;
 
 /** The small sheet beside the opening statement: title first. */
 export const now = [
   { k: 'Founder', v: 'Tutornote, Cansee Analytics' },
-  { k: 'Software Engineer', v: 'Bank of America Merrill Lynch' },
-  { k: 'Studied', v: 'UT Dallas, ’22–’26' },
+  { k: 'Creator', v: 'OpenOffensive' },
+  { k: 'Software Engineer', v: 'Bank of America Merrill Lynch, since 2023' },
+  { k: 'Studied', v: 'B.S. Information Technology and Systems, The University of Texas at Dallas, 2026' },
   { k: 'Certified', v: 'AWS Solutions Architect – Associate' },
+  { k: 'In progress', v: 'OSCP, Offensive Security Certified Professional' },
   { k: 'Based', v: 'Dallas–Fort Worth, TX' },
 ];
 
 /** The two or three sentences at the top of the Information page. */
 export const summary =
-  'Founder of Tutornote, an AI tutor that lives inside your notes, and Cansee Analytics, which measures how companies show up in AI answers. Software engineer at Bank of America Merrill Lynch. Studied at The University of Texas at Dallas.';
+  'Founder of Tutornote, an AI tutor that lives inside your notes, and Cansee Analytics, which measures how companies show up in AI answers. Creator of OpenOffensive, an open-source multi-agent AI pentester. Software engineer at Bank of America Merrill Lynch. Studied at The University of Texas at Dallas.';
 
 /** One entry on the Information page (the résumé). Leave a field out and it is simply not shown. */
 export type Entry = {
@@ -52,6 +55,14 @@ export type Entry = {
 // Set `when` (for example '2025 – Present') and add `what: '…'`, and they appear on the page.
 // The founding year for both products is taken from the sites themselves; correct it here if it is earlier.
 export const experience: Entry[] = [
+  // Current role first.
+  {
+    role: 'Software Engineer',
+    org: 'Bank of America Merrill Lynch',
+    when: 'Present',
+    current: true,
+    where: 'Dallas–Fort Worth, Texas',
+  },
   {
     role: 'Founder',
     org: 'tutornote.ai',
@@ -70,11 +81,13 @@ export const experience: Entry[] = [
     href: '/#cansee',
   },
   {
-    role: 'Software Engineer',
-    org: 'Bank of America Merrill Lynch',
-    when: 'Present',
+    role: 'Creator',
+    org: 'openoffensive.ai',
+    orgHref: 'https://openoffensive.ai/',
+    when: '2026 – Present',
     current: true,
-    where: 'Dallas–Fort Worth, Texas',
+    what: 'An open-source, multi-agent AI pentester. Specialist agents test a target inside a throwaway container, and a finding is reported only when real output proves it, with a CVSS score, a proof of concept and a fix. MIT licensed, v1.0.0 beta.',
+    href: '/#openoffensive',
   },
 ];
 
